@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>somewhere between us | a little yearbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg:#171b16;--bg2:#20271f;--panel:#272e25;--cream:#eee7d9;--muted:#aaa99a;--gold:#c6ad80;--green:#aab69b;--line:#465044;--red:#a86e61}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}
+header{background:rgba(23,27,22,.96);padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.logo{font:25px 'Instrument Serif',serif;letter-spacing:2px;color:var(--gold)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--cream);text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:1.5px;transition:.25s}
+nav a:hover{color:var(--gold)}
+.hero{min-height:590px;background:linear-gradient(90deg,rgba(10,15,11,.88),rgba(10,15,11,.25)),url('images/hero.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;padding:9%}
+.hero small,.label{font:10px 'DM Mono',monospace;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.hero h1{font:clamp(55px,8vw,100px)/.94 'Instrument Serif',serif;max-width:780px;margin:22px 0;color:#f5eedf;font-weight:400}
+.hero h1 em{color:var(--gold)}
+.hero p{color:#ddd5c7;font:italic 21px 'Instrument Serif',serif;margin-top:8px}
+.hero a,.outline-btn{display:inline-block;width:fit-content;margin-top:30px;padding:13px 23px;border:1px solid var(--gold);color:var(--cream);text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:2px;transition:.25s;background:transparent}
+.hero a:hover,.outline-btn:hover{background:var(--gold);color:var(--bg)}
+section{padding:85px 9%}
+.section-label{text-align:center;color:var(--gold);font:10px 'DM Mono',monospace;letter-spacing:4px;margin-bottom:14px;text-transform:uppercase}
+.section-title{text-align:center;font:clamp(35px,5vw,52px) 'Instrument Serif',serif;color:var(--cream);font-weight:400;margin-bottom:18px}
+.section-desc{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;max-width:680px;margin:0 auto 42px}
+.about{background:var(--bg2);text-align:center;min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center}
+.about-content{max-width:850px;margin:auto}
+.about-content p{color:#d0cbbb;font-size:14px;line-height:2;margin:0 auto 18px;white-space:pre-line}
+.quote{font:italic 25px 'Instrument Serif',serif;color:var(--gold);margin-top:32px}
+.letter-songs{background:var(--panel);padding:30px;margin:35px auto 0;max-width:900px;text-align:left;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.letter-songs h3{font:30px 'Instrument Serif',serif;color:var(--gold);font-weight:400;margin:8px 0 15px}
+.songline{padding:12px 0;border-top:1px solid var(--line)}
+.songline strong{font:italic 18px 'Instrument Serif',serif;display:block}
+.songline span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--green)}
+.songline p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:5px}
+.memories{background:var(--bg);min-height:100vh}
+.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.memory-card{background:var(--bg2);border:1px solid var(--line);padding:13px;transition:.3s;cursor:pointer}
+.memory-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.memory-card img{width:100%;height:230px;object-fit:cover;background:#30372d;display:block}
+.memory-card .missing{height:230px;display:flex;align-items:center;justify-content:center;background:#30372d;color:#969889;font:10px 'DM Mono',monospace;letter-spacing:1px;text-align:center;padding:15px}
+.memory-card small{display:block;color:var(--gold);font:9px 'DM Mono',monospace;letter-spacing:1.5px;margin:17px 0 8px}
+.memory-card h3{font:25px 'Instrument Serif',serif;font-weight:400;margin-bottom:8px}
+.memory-card p{font-size:11px;line-height:1.7;color:var(--muted)}
+.song-section{background:var(--bg2)}
+.song-list{max-width:800px;margin:auto}
+.song-item{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);transition:.2s}
+.song-item:hover{background:#2a3329;padding-left:28px}
+.song-name{font:21px 'Instrument Serif',serif}
+.song-num{font:11px 'DM Mono',monospace;color:var(--gold);margin-right:18px}
+.song-artist{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:1px;text-align:right}
+.notes{background:var(--bg)}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.note{background:var(--panel);border:1px solid var(--line);padding:28px;text-align:center}
+.note b{font:32px 'Instrument Serif',serif;color:var(--gold);font-weight:400}
+.note h3{font:23px 'Instrument Serif',serif;color:var(--green);margin:13px 0}
+.note p{font-size:12px;line-height:1.8;color:var(--muted)}
+.favorites{background:var(--bg2)}
+.favorite-list{max-width:650px;margin:auto;background:var(--panel);border:1px solid var(--line);padding:28px 40px}
+.favorite-list li{padding:12px;border-bottom:1px solid var(--line);color:#e5ddce;font:17px 'Instrument Serif',serif}
+.favorite-list li:last-child{border:0}
+.multimedia{background:var(--bg)}
+.media-box{max-width:800px;margin:25px auto;padding:28px;background:var(--panel);border:1px solid var(--line)}
+.media-box h3{font:28px 'Instrument Serif',serif;color:var(--gold);margin-bottom:8px}
+.media-box p{font-size:12px;color:var(--muted);margin-bottom:18px}
+video{width:100%;max-height:460px;background:#111;border:1px solid var(--line)}
+.contact{background:var(--bg2);text-align:center}
+.contact p{color:var(--muted);font-size:13px;line-height:1.9}
+.contact a{display:inline-block;color:var(--gold);border:1px solid var(--gold);padding:12px 22px;margin:20px 7px 0;text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:1.5px}
+footer{background:#10130f;text-align:center;padding:35px;border-top:1px solid var(--line)}
+footer h2{font:30px 'Instrument Serif',serif;color:var(--gold);letter-spacing:3px}
+footer p{font:9px 'DM Mono',monospace;color:#828779;letter-spacing:1.5px;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(5,8,5,.88);z-index:50;overflow:auto;padding:5vh 5vw}
+.modal.open{display:flex;align-items:center;justify-content:center}
+.modal-inner{max-width:900px;width:100%;background:var(--bg2);border:1px solid var(--gold);padding:28px;position:relative}
+.modal-inner img{width:100%;max-height:55vh;object-fit:contain;background:#111;margin:18px 0}
+.modal-inner h2{font:42px 'Instrument Serif',serif;color:var(--gold);font-weight:400;margin:8px 0}
+.modal-inner p{font-size:13px;line-height:1.9;color:#d4cebf;white-space:pre-line}
+.close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--cream);font-size:25px;cursor:pointer}
+@media(max-width:900px){.memory-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){header{flex-direction:column;gap:14px}nav{justify-content:center;gap:13px}.hero{min-height:470px}.letter-songs{grid-template-columns:1fr}section{padding:65px 6%}.memory-grid,.notes-grid{grid-template-columns:1fr}.memory-card img,.memory-card .missing{height:260px}.song-artist{display:none}.favorite-list{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">somewhere between us.</div>
+ <nav>
+  <a href="#home">HOME</a><a href="#letter">LETTER</a><a href="#memories">MEMORIES</a>
+  <a href="#songs">SOUNDTRACK</a><a href="#listen">WATCH</a><a href="#ending">ENDING</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <small>A LITTLE COLLECTION OF 2026</small>
+ <h1>Somewhere <em>between</em> us.</h1>
+ <p>
+for all the little moments na ayokong basta-basta makalimutan. from our random conversations, kulit moments, late-night talks, small gestures, hanggang sa mga simpleng bagay na probably normal lang for you pero somehow naging special sa’kin. i wanted to keep these memories somewhere, kasi i know na as time goes by, may mga details tayong nakakalimutan, pero i hope this little space reminds me of how everything started, how we got here, and how even the smallest moments became something worth remembering just because i got to share them with you. so here's a little collection of us, and all the moments i wish i could keep forever. </p>
+ <a href="#letter">READ THE LETTER ↓</a>
+</div>
+
+<section class="about" id="letter">
+ <p class="section-label">PAGE 01 · A LETTER FOR YOU</p>
+ <h2 class="section-title">Dear Princess Pauline,</h2>
+ <div class="about-content">
+  <p id="letterText">Hindi man perpekto ang bawat araw,
+may mga sandaling gusto kong balikan.
+Sa mga simpleng usapan at munting tawanan,
+salamat dahil naging parte ka ng mga alaalang
+sana'y hindi ko kailanman makalimutan.</p>
+  <div class="quote">“Somewhere in the middle of ordinary days, you became a memory worth keeping.”</div>
+ </div>
+ <div class="letter-songs">
+  <div>
+   <div class="label">A LITTLE LETTER</div>
+   <h3>Things I wanted to say.</h3>
+   <p style="font-size:12px;line-height:1.9;color:#d0cbbb">happy new year, neng! 🤍
+
+before matapos ang taon, gusto ko lang bigyan ka ng something na pwede mong balikan whenever you feel like reminiscing about the little moments we shared. ginawa ko 'to kasi ayokong basta na lang lumipas yung mga simpleng bagay na naging parte ng taon ko.
+
+hindi man naging perfect ang lahat, i'm still thankful for every conversation, every laugh, and every little moment na naging parte ng kung ano tayo ngayon. baka maliit na bagay lang yung iba sa'yo, pero i hope you know na i appreciate them more than you think.
+
+thank you for being one of the unexpected but lovely parts of my year. sana marami pa tayong memories na magawa, stories na ma-share, at moments na balang araw ay babalikan natin nang may ngiti.
+
+here's to another year of getting to know each other, growing, and making more memories. happy new year ulit! i hope this year treats you kindly. 🤍</p>
+  </div>
+  <div>
+   <div class="label">SIDE A / SIDE B</div>
+   <h3>Soundtrack jjmon</h3>
+   <div class="songline"><strong>[SOMEDAY]</strong><span>[The Ridleys] · OUR SONG?</span><p>[Siguro dahil sa mga bagay na hinihintay pa ng panahon,
+sa mga lugar na hindi pa natin napupuntahan,
+at sa mga kuwentong hindi pa natin naibabahagi.
+
+Sa tuwing maririnig ko ang kantang ito,
+hindi ko maiwasang maisip ka.
+Siguro dahil marami pa tayong araw na hindi pa nasusulat,
+at sa bawat "balang araw," sana kasama pa rin kita]</p></div>
+   <div class="songline"><strong>[Weng Weng]</strong><span>[Uncle Dags THE GOAT] · YOUR SONG</span><p>[Naalala lang kita dito]</p></div>
+   <div class="songline"><strong>[Huling uyayi ko, sinta]</strong><span>[Ian Quiruz] · MY REMINDER</span><p>[Sa bawat himig, ikaw ang naaalala.
+Sa bawat salita, may munting alaala.
+At kung may awit akong nais mong marinig,
+sana'y maalala mong minsan,
+ikaw ang naging paborito kong himig.]</p></div>
+  </div>
+ </div>
+ <a class="outline-btn" href="#memories">TURN TO PAGE 02 · OUR MEMORIES ↓</a>
+</section>
+
+<section class="memories" id="memories">
+ <p class="section-label">PAGE 02 · OUR LITTLE MEMORIES</p>
+ <h2 class="section-title">Mga Gunita</h2>
+ <p class="section-desc">Every photo has its own little story. Click a memory to read the rest.</p>
+ <div class="memory-grid" id="memoryGrid"></div>
+ <div style="text-align:center;margin-top:38px">
+  <a class="outline-btn" href="#songs">CONTINUE TO THE SOUNDTRACK ↓</a>
+ </div>
+</section>
+
+<section class="song-section" id="songs">
+ <p class="section-label">PRESS PLAY</p><h2 class="section-title">Mga kantang nais ingatan</h2>
+ <p class="section-desc">Mga himig para sa mga araw, lakad, kuwentuhan, at mga sandaling nasa pagitan ng lahat.</p>
+ <div class="song-list">
+  <div class="song-item"><span class="song-name"><span class="song-num">01.</span>KGYM</span><span class="song-artist">The Ridleys</span></div>
+  <div class="song-item"><span class="song-name"><span class="song-num">02.</span>hindi mo lang alam</span><span class="song-artist">Ian Quiruz</span></div>
+  <div class="song-item"><span class="song-name"><span class="song-num">03.</span>Someday</span><span class="song-artist">The Ridleys</span></div>
+  <div class="song-item"><span class="song-name"><span class="song-num">04.</span>Yours To Keep</span><span class="song-artist">Grentperez</span></div>
+  <div class="song-item"><span class="song-name"><span class="song-num">05.</span>Ang balikat at baywang</span><span class="song-artist">Ian Quiruz</span></div>
+ </div>
+</section>
+
+<section class="notes">
+ <p class="section-label">THE LITTLE THINGS</p><h2 class="section-title">Mga sandaling nagpatingkad sa payak na mga araw.</h2>
+ <p class="section-desc">Hindi man malalaking bagay, kundi mga munting sandaling nanatili sa aking gunita.</p>
+ <div class="notes-grid">
+  <div class="note"><b>01</b><h3>Mga kuwentuhang ayaw kong matapos.</h3><p>Mahahabang kuwentuhan na minsan ay hindi natin namamalayang inaabot na pala ng oras, mga biglaang update tungkol sa kung paano lumipas ang araw natin, seryosong pag-uusap na nagbigay-daan para mas maintindihan natin ang isa't isa, at lahat ng maliliit na bagay na unti-unti nating natutuhan sa bawat palitan ng kuwento. Mula sa mga simpleng tanong hanggang sa mga kuwentong hindi natin basta-basta ibinabahagi sa iba, bawat pag-uusap ay naging bahagi ng pagkakakilala natin sa isa't isa.</p></div>
+  <div class="note"><b>02</b><h3>Mga munting kilos na may dalang malaking kahulugan.</h3><p>Mga bulaklak, liham, regalong pinag-isipan, at mga simpleng sandaling hindi naman kailangang maging malaki o engrande para maramdaman ang halaga. Minsan, sapat na ang isang munting kilos, isang kusang pagbibigay, o isang bagay na nagpapakitang naalala mo ang isa't isa. Mga bagay na maaaring simple lamang sa paningin ng iba, ngunit naging dahilan para mas lalong pahalagahan ko ang bawat sandaling pinagsaluhan natin.</p></div>
+  <div class="note"><b>03</b><h3>Mga pagsisikap na hindi man perpekto, ngunit totoo</h3><p>Ang patuloy na pagpiling mag-usap sa halip na manahimik, unawain ang isa't isa sa kabila ng mga pagkakaiba, at maglaan ng oras at puwang para sa bawat nararamdaman. Kahit may mga pagkakataong hindi malinaw kung saan tayo patungo, pinili pa rin nating maging bukas, makinig, at magpakita ng pagsisikap. Hindi man palaging madali o sigurado ang lahat, naging mahalaga sa akin ang bawat pagkakataong sinubukan nating mas maintindihan ang isa't isa.</p></div>
+ </div>
+</section>
+
+<section class="favorites">
+ <p class="section-label">PERSONAL PICKS</p><h2 class="section-title">Mga munting bagay na mananatili sa aking gunita.</h2>
+ <p class="section-desc">Ilang sandaling maaaring payak lamang, ngunit karapat-dapat magkaroon ng sariling pahina sa munting koleksiyong ito.</p>
+ <div class="favorite-list"><ol>
+  <li>Ang unang kuwentuhang naging simula ng lahat.</li><li>Ang mga awit, at ang hiya na hindi maitago.</li>
+  <li>Ang mga bulaklak at ang mga larawan</li><li>Ang una nating biglaang lakad na magkasama.</li><li>Ang mahahabang kuwentuhang nagbigay-linaw sa maraming bagay.</li>
+ </ol></div>
+</section>
+
+<section class="multimedia" id="listen">
+ <p class="section-label">TAKE A MOMENT</p><h2 class="section-title">Panoodin/Pakinggan mo oi</h2>
+ <p class="section-desc">A little space for the song and video kzi why nuet</p>
+ <div class="media-box"><h3>Sunflower</h3><p>Rex Orange County</p>
+  <video controls><source src="sunflower.mp4" type="video/mp4">Your browser does not support video.</video>
+ </div>
+ <div class="media-box"><h3>A year in little clips</h3>
+  <video controls><source src="our-year.mp4" type="video/mp4">Your browser does not support video.</video>
+ </div>
+</section>
+
+<section class="contact" id="ending">
+ <p class="section-label">BEFORE THE NEXT CHAPTER</p><h2 class="section-title">Thank you for being here.</h2>
+ <p>Thank you for being part of my 2026. Ikaw yung isa sa pinakamagandang unexpected na nangyari sa buhay ko ngayong taon. 
+
+Dumating ka nang hindi ko inaasahan, at I'm genuinely thankful to God that our paths crossed. May kasabihan nga na, “God moves in tiny little and unexpected ways.” Maybe this is one of those little, unexpected ways na hindi ko alam na kailangan ko pala.
+
+Thank you for every memory, every conversation, and every little moment we got to share. Thank you for making ordinary days feel a little more special and for giving me memories I'll gladly carry with me beyond this year.
+
+Hindi ko man alam kung ano ang naghihintay sa mga susunod na pahina, I'm grateful that somehow, our stories crossed in this chapter.
+
+Happy New Year. Here's to whatever the next pages may hold. 
+ 
+<brake></brake>
+<p> Nagmamahal, Bisaya mo. </p> 
+</section>
+<footer><h2>somewhere between us.</h2><p>A LITTLE COLLECTION OF MOMENTS · 2026 → 2027</p><p>MADE WITH CARE, FOR YOU NENG.</p></footer>
+
+<div class="modal" id="memoryModal" onclick="if(event.target===this)closeMemory()">
+ <div class="modal-inner"><button class="close" onclick="closeMemory()" aria-label="Close">×</button>
+  <div class="label" id="modalDate"></div><h2 id="modalTitle"></h2><img id="modalImage" alt=""><p id="modalText"></p>
+ </div>
+</div>
+
+<script>
+const memories = [
+ {date:"A LITTLE THANK YOU",title:"Ang naging tulay",file:"mark.jpg",alt:"Mark's portrait",text:"Mark, baka hindi mo alam kung gaano ka kalaking part ng simula ng story na ’to. Like, who would've thought na yung portrait mo pala yung magiging way para mas mapalapit kaming dalawa? Ang random lang isipin na dahil lang sa isang simpleng picture, may connection palang mabubuo na eventually magiging ganito ka-meaningful. Funny how the smallest things can lead to something unexpected. So, thank you for being an unexpected part of our story. Kung hindi dahil doon, baka iba yung naging simula ng lahat."},
+ {date:"OCTOBER 27, 2026",title:"Mga salitang patuloy na umaalingawngaw sa isip ko.",file:"oct-27-post.jpg",alt:"Landscape screenshot of her post",text:"Nung nabasa ko ’to, honestly, sobrang nanghinayang ako. Ang daming what ifs na biglang pumasok sa isip ko. What if may chance pala tayo? What if things could've worked out between us? Pero at the same time, natatakot din akong pumasok ulit sa ganitong bagay. I know na parehas lang tayong may fears, parehas nag-aalangan kung worth it bang subukan ulit. Lalo na nung nabasa ko yung sinabi mong, “kagandahang tanawing pinagmasdan, hindi ko lalapitan, mahihirapang lapitan.” Ewan ko, tumatak talaga sa'kin yung words na 'yon. Parang ang dating sa'kin, ang hirap kong lapitan, na hanggang tingin ka na lang from afar. And honestly, mas lalo akong nanghanga sa'yo dahil sa way mo ng pagsusulat at sa pagpili mo ng mga salita. Ang ganda lang kung paano mo naipapahayag yung mga bagay na minsan mahirap sabihin directly. I think parehas lang tayong natatakot sa possibility na what if hindi mag-work out? What if, despite everything, umabot lang din tayo sa ending na hindi naman natin ginusto? Pero despite all those uncertainties, one thing I kept thinking about was that at least I was trying again. I was allowing myself to feel something again, to take a chance, and to try loving someone kahit hindi ko alam kung saan tayo dadalhin nito.Walang kasiguraduhan, pero that time, I thought it was worth trying.."},
+ {date:"OCTOBER 28, 2026 · Kinabukasan",title:"Ang himig na minsang pinatugtog mo.",file:"oct-28-piano.jpg",alt:"Portrait photo from the day she played piano",text:"Kinabukasan, habang gumagawa kami ng flag para sa Ms. ASEAN, bigla kang dumating. Honestly, hindi ko alam kung anong magiging reaction ko or kung anong mukha ang ihaharap ko sa'yo, especially after everything I read sa post mo the night before. Ang dami ko ring iniisip that time. Tapos, out of nowhere, nagulat na lang ako nang tumugtog at kumanta ka gamit ang isa sa mga paborito mong instrumento, ang piano. I recognized the song agad. “Bags” by Clairo, which was also connected sa post mo kagabi. Ewan ko, pero habang pinapakinggan kita, mas lalo akong nanghanga sa'yo. I really liked your voice, and I remember wanting to walk up to you, kausapin ka, and maybe just be there with you for a while. Pero hanggang tingin lang muna ako noon. Natatakot pa rin akong mag-first move, at hindi ko rin alam kung itutuloy ko ba yung nararamdaman ko or hahayaan ko na lang. Ang dami ko pang doubts, pero one thing was certain: that little moment made me admire you even more."},
+ {date:"OCTOBER 28, 2026",title:"LRT TALIKOD.",file:"oct-28-lrt.jpg",alt:"First photo together at the LRT",text:"Ito yung araw na hinabol mo ako sa LRT. Bigla ka na lang umamin habang pinapatalikod mo ako, tapos paulit-ulit mong sinasabing huwag muna akong magsalita kasi natatakot ka sa mga posibleng marinig mo from me. Hindi mo lang siguro alam kung gaano ako nanlambot that time. Ang dami kong gustong sabihin, pero hindi ko magawa kasi gusto kong i-respect yung sinabi mo. Ayokong mailang ka or maramdaman mong kailangan mong harapin agad yung magiging response ko. Kaya hinayaan lang kitang magsalita at inintindi bawat salitang nanggaling sa'yo. And honestly, ang gaan lang sa pakiramdam na marinig mismo from you yung mga bagay na siguro parehas nating matagal nang gustong sabihin. Hindi man tayo magkaharap habang inaamin mo lahat ng 'yon, iba pa rin pala kapag mismong boses mo yung naririnig ko. Somehow, that moment was enough for me to understand how much those words meant."},
+ {date:"NOVEMBER 2, 2026 · BIRTHDAY NI NENG",title:"Bisaya Birthday",file:"birthday-canva.jpg",alt:"Birthday Canva letter or gift",text:"Nalaman ko yung birthday mo kay Paul. And as someone na mahilig magbigay ng gifts, medyo na-pressure ako kasi gusto talaga kitang bigyan ng something special. I mean, you deserve it naman. Madalas din kitang napapansin from afar, and I don't know how to explain it, pero ang gaan lang talaga ng feeling whenever you're around. Kaya naisipan ko munang gumawa ng Canva link na naglalaman ng mga little things na napapansin ko about you. May mga hinulaan lang ako, while yung iba naman, based sa mga kuwento sa'kin ni Mak. I wanted to make something personal, kahit simple lang. I even waited until exactly 12 midnight para ma-send sa'yo. Gusto ko kasi na isa ako sa mga unang makakapag-greet sa'yo. More than just greeting you, I wanted you to feel na may taong genuinely thinking of you, someone who notices the little things about you, and someone who wants you to know na you matter."},
+ {date:"NOVEMBER 4, 2026 · INTRAMS DAY 1",title:"Ang larawang hinabol kong matapos bago sumapit ang umaga.",file:"intrams-day1-painting.jpg",alt:"Finished painting gift",text:"Honestly, biglaan lang talaga yung idea na gumawa ng painting for you. Pero once naisip ko na gusto kitang bigyan ng something on your birthday, tinuloy ko na. Pinagpuyatan ko talaga 'yon kasi gusto kong may maibigay sa'yo na ako mismo yung gumawa. Birthday mo noong November 2, pero November 4 ko na naibigay. Hinintay ko talaga yung opening ng Intrams para mas maging memorable yung moment na maibigay ko sa'yo. It might just be a painting, pero I hope you know na hindi lang basta oras yung nilaan ko para matapos 'yon. I put a lot of thought and care into every little detail because I wanted it to be something personal, something na may part of me. Sana, whenever you look at it, maalala mo na may taong naglaan ng oras at effort para gumawa ng something special just for you hehe."},
+ {date:"NOVEMBER 4, 2026 · INTRAMS DAY 1",title:"Ang palumpon na dala-dala ko sa alaala.",file:"intrams-day1-bouquet-1.jpg",alt:"Photo holding the bouquet she gave me",text:"Ito naman yung bouquet na binigay mo sa'kin. Sobrang saya ko talaga noong natanggap ko 'to, especially dahil hindi ko naman siya inaasahan. ( kahit tulog ako nun oi) baga, natulog na nga lang may bulaklak pa paggising e HAHSHAHSHAHA. I still remember how thoughtful that little gesture felt. Siguro simple lang siya para sa iba, pero sa'kin, ang laki ng meaning niya. It's not every day na nakakatanggap ako ng bulaklak, lalo na mula sa taong tulad mo. Kaya hanggang ngayon, isa pa rin 'to sa mga alaalang gusto kong balikan."},
+ {date:"NOVEMBER 4, 2026 · INTRAMS DAY 1",title:"Isa pang larawang iingatan..",file:"intrams-day1-bouquet-2.jpg",alt:"Second photo holding the bouquet",text:"Ito yung unang picture natin together. Simple lang siguro siyang litrato, pero special siya sa'kin kasi dito nagsimula yung mga larawang may kasama na akong ikaw. I remember feeling a little shy that day, pero masaya rin kasi finally, may picture na tayo together. Isa lang 'to sa mga simpleng bagay na gusto kong balikan, especially kapag namimiss ko yung mga panahong unti-unti pa lang tayong nagkakakilala.Ito yung unang picture natin together. Simple lang siguro siyang litrato, pero special siya sa'kin kasi dito nagsimula yung mga larawang may kasama na akong ikaw. I remember feeling a little shy that day, pero masaya rin kasi finally, may picture na tayo together. Isa lang 'to sa mga simpleng bagay na gusto kong balikan, especially kapag namimiss ko yung mga panahong unti-unti pa lang tayong nagkakakilala."},
+ {date:"NOVEMBER 5, 2026 · INTRAMS DAY 2",title:"Paulit-ulit na napapatingin sa’yo.",file:"intrams-day2.jpg",alt:"Intrams day 2 picture",text:"Gulat ako rito kasi pinicturan na naman tayo. Parang attendance lang, 'no? HAHAHA. Pero sa totoo lang, tingin ako nang tingin sa'yo noong araw na 'to. Ewan ko ba, pero every time na nakikita kita, parang mas lalo akong nahuhulog. At the same time, hindi ko rin maiwasang mahiya sa'yo. Gusto kitang titigan, pero kapag nahuhuli ko sarili ko, bigla na lang akong umiiwas ng tingin. Ang funny lang balikan kasi kahit simpleng picture lang 'to, ang dami ko palang nararamdaman noong araw na 'yon."},
+ {date:"NOVEMBER 6, 2026 · INTRAMS DAY 3",title:"Nawa’y hindi mawala ang ngiti mo..",file:"intrams-day3.jpg",alt:"Intrams day 3 picture",text:"Ito yung araw na binigyan kita ng Mogu-Mogu na may nakasabit na little letter na “keep smiling.” Nag-deactivate ka kasi sa Instagram, and you gave me a heads-up na magde-deact ka muna. Alam kong hindi ka okay noong mga panahong 'yon, kaya naisipan kong bigyan ka ng something, kahit simple lang, para kahit papaano maalala mong may taong nag-iisip at nagwo-worry sa'yo. I just wanted to remind you na sana, kahit may mga araw na mabigat, huwag mong kalimutang ngumiti. Noong araw ding 'yon, gumawa tayo ng banner para sa Techvoc. Nagulat pa nga ako kasi bigla ka na lang lumapit at nagpatulong sa'kin. Honestly, nahihiya pa rin ako sa'yo noon, pero natutuwa ako kasi kahit papaano, nagkaroon tayo ng pagkakataong magkasama. Kahit saglit lang, I genuinely enjoyed that little moment with you. Pinaalis na rin kita pagkatapos kasi alam kong marami ka pang kailangang gawin para sa Theater Club. Looking back, ang simple lang ng araw na 'yon, pero isa na naman siyang memory na masaya kong binalikan."},
+ {date:"NOVEMBER 9, 2026",title:"Phone mo na hinayaan mue lang",file:"november-9.jpg",alt:"November 9 memory",text:"Iniwan sa'kin ng friend mo yung phone mo. NAHIHIYA TALAGA AKO NOON HUHU. Parang bigla akong naging responsible sa phone mo, kaya hindi ko alam kung saan ko ilalagay sarili ko. Kaya hinanap ka na lang namin kung nasaan ka, hanggang sa bigla tayong nagkita sa may labas ng College Building. Ang unexpected lang kasi hindi ko naman in-expect na magkikita tayo dahil lang sa phone mo. Isa na naman 'to sa mga maliit n moments natin na simple lang, pero natutuwa akong nangyari."},
+ {date:"NOVEMBER 14, 2026",title:"Apat na oras na lumipas nang hindi namamalayan",file:"november-14.jpg",alt:"November 14 photo",text:"Ito yung unang beses nating nag-usap nang harap-harapan. Pumasok lang talaga ako noon para kahit papaano, mapagaan yung nararamdaman ko kasi litong-lito rin ako sa mga nangyayari. Nagkaroon tayo ng misunderstanding, pero buti na lang, nagkaroon tayo ng chance na pag-usapan at linawin lahat. I really appreciated na gusto mo akong kausapin nang personal. Sobrang bait mong kausap in real life, and honestly, mas lalo kitang nakilala noong araw na 'yon. Mga apat na oras tayong nag-usap, pero hindi ko namalayan kung gaano kabilis lumipas yung oras. I genuinely enjoyed listening to your stories, watching you talk, and just paying attention sa bawat sinasabi mo. Ang bilis talaga ng oras kapag ikaw ang kasama. Parang kahit apat na oras na, bitin pa rin. Hindi ko rin namalayan na kailangan pa pala naming puntahan at suyuin si Ms. Ja. Kaya ayun, bigla na lang akong nag-bounce. Huhu, kamiz idol ko...ew Pero kidding aside, isa 'to sa mga araw na sobrang saya kong nangyari kasi kahit papaano, mas nakilala pa kita beyond our chats."},
+ {date:"NOVEMBER 21, 2026 · MY BIRTHDAY",title:"Naghihintay ka, tangan ang isang munting regalo..",file:"november-21-gifts.jpg",alt:"November 21 photo",text:"Nagulat talaga ako kasi nakaabang ka na pala sa room namin, may bitbit pang regalo. Sobrang natuwa ako habang binubuksan ko yung mga gifts mo. Walang halong biro, isa 'to sa mga regalong talagang na-enjoy kong buksan kasi ramdam na ramdam ko kung gaano mo pinag-isipan bawat laman. It wasn't just about the gifts themselves, but the thought and effort you put into them. Hindi naman kailangang mamahalin ang regalo para mapasaya ako. Minsan, sapat na sapat na yung thought behind it. Lalo na yung letter mo. Alam mo naman kung gaano ako kahilig makatanggap ng letters at kung gaano kahalaga sa'kin ang words of affirmation. I keep letters and read them again whenever things feel a little heavy. Kaya sobrang meaningful sa'kin na may sulat akong galing sa'yo na pwede kong balikan anytime. I hope you know na big thing talaga sa'kin yung mga regalo mo, hindi dahil sa halaga ng mga ito, kundi dahil sa pagmamahal at effort na inilagay mo sa bawat isa."},
+ {date:"NOVEMBER 21, 2026 · MY BIRTHDAY",title:"Gunita ng sandaling kasama ka.",file:"november-21-together.jpg",alt:"Photo of us on my birthday",text:"At siyempre, gusto ko ring itago itong picture natin. Hindi lang yung gifts ang naging memorable sa araw na 'to, kundi yung fact na naging parte ka ng birthday ko. Thank you for making that day feel extra special."},
+ {date:"DECEMBER 4, 2026",title:"Mun­ting sorpresa, hatid ni Snoopy hehe",file:"december-4-snoopy.jpg",alt:"Snoopy gift photo",text:"Ito yung araw na binigyan mo ako ng Snoopy out of nowhere. Medyo naiinis pa nga ako sa'yo noon kasi ayaw na ayaw kong nakikitang gumagastos ka para sa'kin. Mas gusto ko na ginagamit mo yung pera mo para sa sarili mo, sa mga bagay na gusto at kailangan mo. Pero at the same time, sobrang natuwa rin ako kasi naalala mo kung ano yung paborito ko. It means a lot na napapansin at natatandaan mo yung mga little things about me. Sana alam mo rin na hindi nasusukat yung care natin sa isa't isa sa dami ng regalo o kung gaano kamahal yung mga bagay na naibibigay natin. You don't have to spend money just to make me happy. Yung thought, effort, at care na nilalagay mo sa mga simpleng bagay, higit pa sa sapat para mapasaya ako. Mas mahalaga sa'kin na masaya ka rin at naaalagaan mo yung sarili mo."},
+ {date:"DECEMBER 11, 2026",title:"Karapat-dapat ka rin sa mga bulaklak.",file:"december-11-dangwa.jpg",alt:"Photo of me picking flowers at Dangwa",text:"Ito naman yung araw na binigyan kita ng mga bulaklak. Random man, gusto lang talaga kitang bigyan kasi I genuinely believe na deserve mo ring makatanggap ng flowers. Hindi naman pwedeng ikaw lang palagi yung nagbibigay, 'no? You deserve to experience those little gestures, too. Tuwang-tuwa ako noong pumunta ako sa Dangwa at isa-isang pinili yung mga bulaklak para sa'yo. I wanted to make sure na may makuha akong bagay na maibibigay ko nang bukal sa loob. Hindi man kalakihan yung budget ko noon, ginusto ko talagang ituloy kasi gusto kitang mapasaya, kahit sa simpleng paraan lang. Last money ko na rin yata 'yon, pero didma lampaki. Kidding aside, I hope you never think na kailangan mong laging may ibigay para makatanggap din ng something thoughtful. Deserve mo ring makatanggap ng flowers, just because you're you."},
+ {date:"DECEMBER 11, 2026",title:"Sana nagustuhan mo.",file:"december-11-her-flowers.jpg",alt:"Photo of her holding the flowers",text:"And this is you holding the flowers. Gusto ko rin kasing magkaroon ka ng moment na ikaw naman yung makakatanggap ng bulaklak. I hope you felt even a little of the happiness I felt habang isa-isa kong pinipili yung bawat bulaklak para sa'yo. Seeing you hold them made me happy in a different way. pero I hope it reminded you na you deserve to receive flowers, too, and not just be the one giving them."},
+ {date:"DECEMBER 15, 2026",title:"Isang kusang lakad na naging alaala.",file:"december-15-1.jpg",alt:"December 15 first photo",text:"Sobrang spontaneous ng araw na 'to. Pinaghintay mo ako sa LRT para iabot yung ibibigay mo sa'kin, tapos biglaan na rin yung naging alis natin. Ito yung first gala natin together, kaya sobrang natuwa ako na finally, nagkaroon tayo ng pagkakataong lumabas at gumala nang magkasama. Pinatikim mo rin sa'kin yung Yowell, and apparently, may nadagdag na naman sa listahan ng favorites at cravings ko diwiw..  Ang gaan lang talaga ng pakiramdam ko kapag kasama kita, kahit nahihiya pa rin ako kaya medyo tahimik ako minsan. Marami akong gustong sabihin, pero may mga pagkakataong mas nauuna talaga yung hiya ko. Still, I enjoyed every little moment that day. Ang bilis talaga ng oras kapag ikaw ang kasama. Parang kakasimula pa lang natin, pero kailangan na agad matapos. Bitin na naman kainiz!!"},
+ {date:"DECEMBER 15, 2026",title:"Ilang sandali pa mula sa araw na iyon.",file:"december-15-2.jpg",alt:"December 15 second photo",text: "Another frame from that spontaneous day. Ang simple lang ng mga ginawa natin, pero I think that's what made it memorable. Somehow, even the most ordinary things felt a little different and a little more special because I got to experience them with you. It's funny how a simple day can turn into a memory I would want to look back on."},
+ {date:"DECEMBER 15, 2026",title:"Isa pang alaala na mananatili sa akin..",file:"december-15-3.jpg",alt:"December 15 third photo",text:"Hindi ko man laging nasasabi habang magkasama tayo, I really do appreciate these moments. Thank you for making space for me in your day."},
+ {date:"DECEMBER 21, 2026",title:"Mga bulaklak na tila piraso ng kalangitan",file:"december-21-1.jpg",alt:"December 21 landscape photo 1",text:"Inaya kita kasi gusto kong magkaroon tayo ng photobooth picture bago matapos ang taon. I wanted to keep a little piece of that day, something na pwede nating balikan someday. Ito rin yung araw na mas naging comfortable ako kapag kasama ka. Iba yung presence mo, and I can't really explain it, pero ang gaan sa pakiramdam na kasama kita. I felt safe and at ease around you, and I think that's one of the things I appreciate most about spending time with you. Parehas pa pala tayong may ugaling paunahin yung isa't isa kapag naglalakad. HUHUH JJMON. Gusto lang naman nating siguraduhing safe yung isa't isa. Ang cute lang isipin na pareho pala tayo ng ganoong little habit. Dinala mo rin ako sa art gallery sa Gateway, na hindi ko alam na nandoon pala. Tuwang-tuwa talaga ako kasi mahilig akong tumingin at mag-appreciate ng artworks. Lalo na noong araw na 'yon, dahil kasama ko yung taong mahalaga sa'kin. It was one of those dates na hindi naman kailangang maraming ganap para maging memorable. I genuinely enjoyed being there with you neng."},
+ {date:"DECEMBER 21, 2026",title:"Unang Photobooth",file:"december-21-2.jpg",alt:"December 21 landscape photo 2",text:"Nakita rin natin kuya mo that day, tapos tinawag pa akong bayaw. HAHHAHAHA. Sobrang nakakahiya, pero ang cute lang din. Hindi ko alam kung paano magre-react noong moment na 'yon. Pero more than those little moments, natutuwa ako kasi unti-unti tayong nagiging open sa isa't isa. Napag-usapan natin yung naramdaman mo noong December 15, pati na rin yung mga bagay na hindi mo na nasabi kasi dinelete mo. Nag-open din ako sa'yo about what I felt, and I appreciated na naging comfortable akong sabihin lahat ng 'yon. Ang gaan sa pakiramdam na kaya nating pag-usapan yung mga bagay na hindi laging madaling sabihin. Dinala mo rin ako sa Expo, and before I knew it, oras na pala para umuwi. Hindi ko talaga namalayan kung gaano kabilis lumipas yung araw. Ang bilis-bilis talaga ng oras kapag kasama kita. Parang laging may kulang na oras para sa lahat ng gusto pa nating ikuwento."},
+ {date:"DECEMBER 27, 2026",title:"Tomas Morato",file:"december-27.jpg",alt:"December 27 photo",text:"Biglaan na naman yung gala natin. Parehas tayong walang ginagawa kaya niyaya mo akong mag-bilyar at magkape. Hindi ko maiwasang humanga sa'yo habang tinuturuan mo ako ng basics sa bilyar. There's something about seeing someone passionate about their hobbies na nakakatuwa talaga. I enjoyed watching you play, pero mas natuwa ako dahil ikaw mismo yung nagturo sa'kin. Dinala mo rin ako sa isang coffee place, and I genuinely enjoyed every minute we spent talking. Nakikinig ako sa bawat kuwento mo, kahit minsan hindi ko alam kung ano ang isasagot ko. Naalala ko tuloy yung umpisa, noong nai-intimidate pa ako sa'yo at akala ko mahirap kang kausapin. Pero ngayon, interesado na akong marinig lahat ng kuwento mo, kahit gaano pa kaliit o kasimple. Sorry kung hindi ako masyadong pala-kuwento. Minsan, gusto ko lang talagang makinig sa'yo at malaman kung ano pang mga bagay ang gusto mong ibahagi. Nagkaroon din tayo ng kaunting hindi pagkakaintindihan noong araw na 'yon, pero kinausap pa rin kita habang pauwi tayo dahil ayokong lumaki pa yung isang bagay na kaya naman nating pag-usapan. Natutuwa ako kasi kahit may mga pagkakataong hindi tayo nagkakaintindihan, pinipili pa rin nating maging open sa isa't isa. I appreciate that we can be honest about what we feel instead of keeping everything to ourselves."}
+];
+const grid = document.getElementById('memoryGrid');
+memories.forEach((m,i)=>{
+ const card=document.createElement('article');card.className='memory-card';
+ const img=document.createElement('img');img.src=m.file;img.alt=m.alt;img.onerror=()=>{const box=document.createElement('div');box.className='missing';box.textContent='ADD PHOTO: '+m.file;img.replaceWith(box)};
+ const date=document.createElement('small');date.textContent=m.date;
+ const title=document.createElement('h3');title.textContent=m.title;
+ const excerpt=document.createElement('p');excerpt.textContent=m.text.replace(/\n/g,' ').slice(0,125)+'…';
+ card.append(img,date,title,excerpt);card.onclick=()=>openMemory(i);grid.append(card);
+});
+function openMemory(i){const m=memories[i];document.getElementById('modalDate').textContent=m.date;document.getElementById('modalTitle').textContent=m.title;document.getElementById('modalText').textContent=m.text;const img=document.getElementById('modalImage');img.src=m.file;img.alt=m.alt;img.style.display='block';img.onerror=()=>img.style.display='none';document.getElementById('memoryModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeMemory(){document.getElementById('memoryModal').classList.remove('open');document.body.style.overflow=''}
+</script>
+</body>
+</html>
